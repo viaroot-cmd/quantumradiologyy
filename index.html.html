@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Radiology - The Future of Medical Imaging</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Exo 2 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Three.js for 3D graphics -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Custom Styles and Theming -->
+    <style>
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: #0a0f1f; /* Deep space blue */
+            color: #e0e0e0; /* Light gray for text */
+        }
+        .glassmorphism {
+            background: rgba(10, 15, 31, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hero-glow {
+            box-shadow: 0 0 80px rgba(0, 191, 255, 0.3), 0 0 120px rgba(0, 128, 255, 0.2);
+        }
+        .section-title {
+            text-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+        }
+        .modal-active {
+            display: flex;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-btn.active {
+            background-color: #007BFF;
+            color: white;
+        }
+        /* Custom scrollbar for a more futuristic feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f1f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #007BFF;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0056b3;
+        }
+
+        #brain-canvas {
+            width: 100% !important;
+            height: 100% !important;
+            cursor: grab;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header -->
+    <header id="header" class="glassmorphism fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-2 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M12 6V3m0 18v-3M5.636 5.636l-1.414-1.414m15.556 15.556l-1.414-1.414M18.364 5.636l1.414-1.414M4.222 19.778l1.414-1.414M12 12a5 5 0 100-10 5 5 0 000 10z" />
+                </svg>
+                Quantum<span class="text-cyan-400">Radiology</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-lg items-center">
+                <a href="#hero" class="text-gray-300 hover:text-cyan-400 transition">Home</a>
+                <a href="#modalities" class="text-gray-300 hover:text-cyan-400 transition">Modalities</a>
+                <a href="#physics" class="text-gray-300 hover:text-cyan-400 transition">Physics</a>
+                <a href="#explorer" class="text-gray-300 hover:text-cyan-400 transition">Anatomy Explorer</a>
+                <a href="#future" class="text-gray-300 hover:text-cyan-400 transition">Future Tech</a>
+                <a href="#contact" class="bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-2 px-4 rounded-lg transition">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#hero" class="block py-2 text-gray-300 hover:text-cyan-400">Home</a>
+            <a href="#modalities" class="block py-2 text-gray-300 hover:text-cyan-400">Modalities</a>
+            <a href="#physics" class="block py-2 text-gray-300 hover:text-cyan-400">Physics</a>
+            <a href="#explorer" class="block py-2 text-gray-300 hover:text-cyan-400">Anatomy Explorer</a>
+            <a href="#future" class="block py-2 text-gray-300 hover:text-cyan-400">Future Tech</a>
+            <a href="#contact" class="block py-2 mt-2 bg-cyan-500 hover:bg-cyan-600 text-white text-center font-bold rounded-lg">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex items-center relative overflow-hidden pt-20">
+            <!-- Background animated particles (placeholder) -->
+            <div class="absolute inset-0 z-0 opacity-20" style="background-image: radial-gradient(#007BFF 1px, transparent 1px); background-size: 20px 20px;"></div>
+            <div class="container mx-auto px-6 z-10 grid md:grid-cols-2 gap-8 items-center">
+                <div class="text-center md:text-left">
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-4">
+                        A Quantum Leap in <br class="hidden md:block" />
+                        <span class="text-cyan-400 section-title">Medical Imaging</span>.
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-xl">
+                        Delve into the intricate universe of radiological science, where fundamental physics and advanced technology converge to illuminate human health.
+                    </p>
+                    <a href="#modalities" class="bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-transform transform hover:scale-105 inline-block">
+                        Begin Exploration
+                    </a>
+                </div>
+                <div class="w-full h-96 md:h-[500px] hero-glow rounded-2xl">
+                    <!-- 3D Canvas will be inserted here -->
+                    <div id="brain-canvas-container" class="w-full h-full rounded-2xl overflow-hidden">
+                        <canvas id="brain-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modalities Section -->
+        <section id="modalities" class="py-24 bg-[#0d1428]">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-white section-title">Core Imaging Modalities</h2>
+                    <p class="text-lg text-gray-400 mt-4 max-w-3xl mx-auto">The fundamental tools that allow us to see inside the human body non-invasively. Each modality offers a unique window into anatomy and physiology.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Modality Card: X-Ray -->
+                    <div class="glassmorphism p-8 rounded-2xl border-cyan-500/20 border hover:border-cyan-500/50 transition-all duration-300 transform hover:-translate-y-2">
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-4">X-Ray (Radiography)</h3>
+                        <p class="text-gray-300 mb-4">The foundational imaging technique using photons to create 2D projections based on tissue density. Ideal for bone and chest imaging.</p>
+                        <button onclick="openModal('xray')" class="text-cyan-400 font-semibold hover:text-white transition">Learn More &rarr;</button>
+                    </div>
+                    <!-- Modality Card: CT -->
+                    <div class="glassmorphism p-8 rounded-2xl border-cyan-500/20 border hover:border-cyan-500/50 transition-all duration-300 transform hover:-translate-y-2">
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-4">Computed Tomography (CT)</h3>
+                        <p class="text-gray-300 mb-4">An advanced form of X-ray that acquires cross-sectional "slices" of the body, which can be reconstructed into 3D models.</p>
+                         <button onclick="openModal('ct')" class="text-cyan-400 font-semibold hover:text-white transition">Learn More &rarr;</button>
+                    </div>
+                    <!-- Modality Card: MRI -->
+                    <div class="glassmorphism p-8 rounded-2xl border-cyan-500/20 border hover:border-cyan-500/50 transition-all duration-300 transform hover:-translate-y-2">
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-4">Magnetic Resonance (MRI)</h3>
+                        <p class="text-gray-300 mb-4">A non-radiation technique using magnetic fields and radio waves to generate images with unparalleled soft tissue contrast.</p>
+                         <button onclick="openModal('mri')" class="text-cyan-400 font-semibold hover:text-white transition">Learn More &rarr;</button>
+                    </div>
+                     <!-- Modality Card: Ultrasound -->
+                    <div class="glassmorphism p-8 rounded-2xl border-cyan-500/20 border hover:border-cyan-500/50 transition-all duration-300 transform hover:-translate-y-2">
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-4">Ultrasound (Sonography)</h3>
+                        <p class="text-gray-300 mb-4">Uses high-frequency sound waves (not radiation) to produce real-time images, assessing organs, blood flow, and guiding procedures.</p>
+                         <button onclick="openModal('ultrasound')" class="text-cyan-400 font-semibold hover:text-white transition">Learn More &rarr;</button>
+                    </div>
+                    <!-- Modality Card: PET Scan -->
+                    <div class="glassmorphism p-8 rounded-2xl border-cyan-500/20 border hover:border-cyan-500/50 transition-all duration-300 transform hover:-translate-y-2">
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-4">PET Scan (Nuclear Medicine)</h3>
+                        <p class="text-gray-300 mb-4">Functional imaging that maps the metabolic activity of cells by detecting gamma rays emitted by a radioactive tracer injected into the body.</p>
+                         <button onclick="openModal('pet')" class="text-cyan-400 font-semibold hover:text-white transition">Learn More &rarr;</button>
+                    </div>
+                    <!-- Modality Card: Fluoroscopy -->
+                     <div class="glassmorphism p-8 rounded-2xl border-cyan-500/20 border hover:border-cyan-500/50 transition-all duration-300 transform hover:-translate-y-2">
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-4">Fluoroscopy</h3>
+                        <p class="text-gray-300 mb-4">A dynamic X-ray "movie" used to visualize physiological processes in real-time or to guide interventional procedures accurately.</p>
+                         <button onclick="openModal('fluoro')" class="text-cyan-400 font-semibold hover:text-white transition">Learn More &rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Radiological Physics Section -->
+        <section id="physics" class="py-24">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-white section-title">Foundations of Radiological Physics</h2>
+                    <p class="text-lg text-gray-400 mt-4 max-w-3xl mx-auto">Understanding the core principles of physics is essential to mastering radiological imaging and ensuring patient safety.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="glassmorphism p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-3">Ionizing vs. Non-Ionizing</h3>
+                        <p class="text-gray-300">Learn the critical difference. Ionizing radiation (X-rays, CT) has enough energy to eject electrons from atoms, while non-ionizing radiation (MRI, Ultrasound) does not. This distinction is key to understanding radiation risk.</p>
+                    </div>
+                     <div class="glassmorphism p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-3">The ALARA Principle</h3>
+                        <p class="text-gray-300">A fundamental safety concept: "As Low As Reasonably Achievable." We minimize radiation dose by optimizing three factors: reducing exposure <span class="font-bold">Time</span>, increasing <span class="font-bold">Distance</span> from the source, and using appropriate <span class="font-bold">Shielding</span>.</p>
+                    </div>
+                     <div class="glassmorphism p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-3">Image Formation</h3>
+                        <p class="text-gray-300">Each modality creates images differently. X-ray/CT rely on tissue attenuation, MRI detects signals from excited protons, and Ultrasound maps the reflection of sound waves. Each method reveals unique information.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Anatomy Explorer Section -->
+        <section id="explorer" class="py-24 bg-[#0d1428]">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-white section-title">Interactive Anatomy Explorer</h2>
+                    <p class="text-lg text-gray-400 mt-4 max-w-3xl mx-auto">Select a region to view corresponding radiological images and understand how different modalities visualize human anatomy.</p>
+                </div>
+
+                <div class="glassmorphism rounded-2xl p-4 md:p-8">
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <!-- Sidebar with tabs -->
+                        <div class="w-full md:w-1/4 flex flex-row md:flex-col flex-wrap md:flex-nowrap justify-center md:justify-start">
+                            <button class="tab-btn active w-1/3 md:w-full text-left p-4 rounded-lg mb-2 transition" onclick="switchTab(event, 'brain')">Brain & CNS</button>
+                            <button class="tab-btn w-1/3 md:w-full text-left p-4 rounded-lg mb-2 transition" onclick="switchTab(event, 'chest')">Chest</button>
+                            <button class="tab-btn w-1/3 md:w-full text-left p-4 rounded-lg mb-2 transition" onclick="switchTab(event, 'abdomen')">Abdomen & Pelvis</button>
+                            <button class="tab-btn w-1/2 md:w-full text-left p-4 rounded-lg mb-2 transition" onclick="switchTab(event, 'musculoskeletal')">Musculoskeletal</button>
+                             <button class="tab-btn w-1/2 md:w-full text-left p-4 rounded-lg mb-2 transition" onclick="switchTab(event, 'vascular')">Vascular</button>
+                        </div>
+
+                        <!-- Tab Content -->
+                        <div class="w-full md:w-3/4">
+                            <div id="brain" class="tab-content active">
+                                <h3 class="text-2xl font-bold text-white mb-4">Brain & Central Nervous System</h3>
+                                <p class="text-gray-300 mb-6">MRI is the gold standard for brain imaging due to its exceptional soft tissue contrast, allowing detailed visualization of grey and white matter. CT is often used in emergencies (trauma, stroke) to quickly rule out bleeds or fractures. Advanced techniques like fMRI can even map brain activity.</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <img src="https://placehold.co/600x400/0a0f1f/e0e0e0?text=MRI+Brain+(Axial)" alt="MRI Brain Axial" class="rounded-lg w-full h-auto object-cover">
+                                    <img src="https://placehold.co/600x400/0a0f1f/e0e0e0?text=CT+Head+(Sagittal)" alt="CT Head Sagittal" class="rounded-lg w-full h-auto object-cover">
+                                </div>
+                            </div>
+                            <div id="chest" class="tab-content">
+                                <h3 class="text-2xl font-bold text-white mb-4">Chest</h3>
+                                <p class="text-gray-300 mb-6">Chest X-rays are a frontline diagnostic tool for evaluating the lungs, heart, and major vessels. CT scans of the chest provide much greater detail, essential for diagnosing pneumonia, lung cancer, pulmonary embolism, and aortic dissection. Low-dose CT is also used for lung cancer screening.</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <img src="https://placehold.co/600x400/0a0f1f/e0e0e0?text=Chest+X-Ray+(PA)" alt="Chest X-Ray" class="rounded-lg w-full h-auto object-cover">
+                                    <img src="https://placehold.co/600x400/0a0f1f/e0e0e0?text=CT+Chest+(Coronal)" alt="CT Chest Coronal" class="rounded-lg w-full h-auto object-cover">
+                                </div>
+                            </div>
+                             <div id="abdomen" class="tab-content">
+                                <h3 class="text-2xl font-bold text-white mb-4">Abdomen & Pelvis</h3>
+                                <p class="text-gray-300 mb-6">Ultrasound and CT are commonly used to evaluate abdominal organs for conditions like appendicitis or kidney stones. MRI provides excellent detail for specific organs like the liver (for tumor characterization) and for complex pelvic anatomy in both males and females.</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <img src="https://placehold.co/600x400/0a0f1f/e0e0e0?text=CT+Abdomen" alt="CT Abdomen" class="rounded-lg w-full h-auto object-cover">
+                                    <img src="https://placehold.co/600x400/0a0f1f/e0e0e0?text=Ultrasound+Liver" alt="Ultrasound Liver" class="rounded-lg w-full h-auto object-cover">
+                                </div>
+                            </div>
+                             <div id="musculoskeletal" class="tab-content">
+                                <h3 class="text-2xl font-bold text-white mb-4">Musculoskeletal</h3>
+                                <p class="text-gray-300 mb-6">X-rays excel at visualizing bones and fractures, as well as joint arthritis. MRI is superior for evaluating soft tissues like ligaments, tendons, cartilage, and muscle injuries. CT is useful for complex fractures and pre-operative planning.</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <img src="https://placehold.co/600x400/0a0f1f/e0e0e0?text=X-Ray+Knee" alt="X-Ray Knee" class="rounded-lg w-full h-auto object-cover">
+                                    <img src="https://placehold.co/600x400/0a0f1f/e0e0e0?text=MRI+Shoulder" alt="MRI Shoulder" class="rounded-lg w-full h-auto object-cover">
+                                </div>
+                            </div>
+                             <div id="vascular" class="tab-content">
+                                <h3 class="text-2xl font-bold text-white mb-4">Vascular System</h3>
+                                <p class="text-gray-300 mb-6">CT Angiography (CTA) and MR Angiography (MRA) are non-invasive techniques used to visualize blood vessels throughout the body. They are crucial for detecting blockages (stenosis), aneurysms, and other vascular abnormalities. Doppler Ultrasound is also key for assessing blood flow in real-time.</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <img src="https://placehold.co/600x400/0a0f1f/e0e0e0?text=CTA+Carotid+Arteries" alt="CTA Carotid Arteries" class="rounded-lg w-full h-auto object-cover">
+                                    <img src="https://placehold.co/600x400/0a0f1f/e0e0e0?text=MRA+Circle+of+Willis" alt="MRA Circle of Willis" class="rounded-lg w-full h-auto object-cover">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Tech Section -->
+        <section id="future" class="py-24">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-white section-title">The Future of Radiology</h2>
+                    <p class="text-lg text-gray-400 mt-4 max-w-3xl mx-auto">Innovation is constant. Discover the technologies shaping the next generation of medical imaging.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                    <div class="glassmorphism p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-3">AI & Machine Learning</h3>
+                        <p class="text-gray-300">AI is augmenting radiologists by automatically detecting subtle abnormalities, quantifying disease progression, and predicting patient outcomes from imaging data, enhancing both efficiency and accuracy.</p>
+                    </div>
+                     <div class="glassmorphism p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-3">4D Imaging & VR/AR</h3>
+                        <p class="text-gray-300">Beyond 3D, 4D imaging adds the dimension of time (e.g., a beating heart). VR/AR allows surgeons to virtually step inside a patient's anatomy for pre-operative planning and intraoperative guidance.</p>
+                    </div>
+                     <div class="glassmorphism p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-3">Photon-Counting CT</h3>
+                        <p class="text-gray-300">This next-gen CT provides higher spatial resolution, lower radiation dose, and spectral data that can differentiate tissues, fundamentally changing how we diagnose disease.</p>
+                    </div>
+                    <div class="glassmorphism p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-3">Theranostics</h3>
+                        <p class="text-gray-300">A paradigm shift combining diagnosis and therapy. A single radioactive compound is used to both visualize cancer cells (via PET) and then deliver targeted radiation to destroy them, personalizing medicine.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Case Studies Section -->
+        <section id="ai-studies" class="py-24 bg-[#0d1428]">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-white section-title">✨ AI-Powered Case Studies</h2>
+                    <p class="text-lg text-gray-400 mt-4 max-w-3xl mx-auto">Select a topic and let our Gemini-powered AI generate a simplified, educational clinical case study. Explore how different conditions present on radiological imaging.</p>
+                </div>
+                <div class="glassmorphism max-w-4xl mx-auto p-8 rounded-2xl">
+                    <div class="flex flex-col sm:flex-row items-center gap-4 mb-6">
+                        <select id="case-study-topic" class="w-full sm:w-1/2 bg-gray-900/50 border border-gray-700 text-white rounded-lg p-3 focus:ring-cyan-500 focus:border-cyan-500">
+                            <option value="Brain: Ischemic Stroke">Brain: Ischemic Stroke</option>
+                            <option value="Brain: Glioblastoma">Brain: Glioblastoma</option>
+                            <option value="Chest: Pneumonia">Chest: Pneumonia</option>
+                            <option value="Chest: Pulmonary Embolism">Chest: Pulmonary Embolism</option>
+                            <option value="Chest: Lung Cancer">Chest: Lung Cancer</option>
+                            <option value="Abdomen: Appendicitis">Abdomen: Appendicitis</option>
+                            <option value="Abdomen: Liver Cirrhosis">Abdomen: Liver Cirrhosis</option>
+                            <option value="Abdomen: Kidney Stone">Abdomen: Kidney Stone</option>
+                            <option value="Musculoskeletal: Knee ACL Tear">Knee: ACL Tear</option>
+                            <option value="Musculoskeletal: Shoulder Rotator Cuff Tear">Shoulder: Rotator Cuff Tear</option>
+                            <option value="Musculoskeletal: Hip Fracture">Hip: Fracture</option>
+                            <option value="Vascular: Aortic Aneurysm">Vascular: Aortic Aneurysm</option>
+                            <option value="Vascular: Deep Vein Thrombosis">Vascular: Deep Vein Thrombosis</option>
+                        </select>
+                        <button id="generate-case-btn" class="w-full sm:w-1/2 bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105">
+                            Generate Case Study
+                        </button>
+                    </div>
+                    <div id="case-study-result" class="mt-6 p-6 bg-black bg-opacity-30 rounded-lg min-h-[200px] text-gray-300 whitespace-pre-wrap">
+                        Select a topic and click "Generate" to see a case study here.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-black bg-opacity-30 py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold text-white mb-4">Connect with the Future of Imaging</h2>
+            <p class="text-gray-400 mb-8 max-w-2xl mx-auto">Have questions or want to contribute? Reach out to us. We are at the forefront of radiological science and education.</p>
+            <a href="mailto:contact@quantumradiology.com" class="bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-transform transform hover:scale-105 inline-block">
+                contact@quantumradiology.com
+            </a>
+            <div class="mt-12 border-t border-gray-800 pt-8">
+                 <p class="text-gray-500">&copy; 2024 Quantum Radiology. All Rights Reserved.</p>
+                 <p class="text-gray-600 text-sm mt-2">Disclaimer: This website is for educational purposes only and is not a substitute for professional medical advice.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Modals -->
+    <div id="modals-container">
+        <!-- XRay Modal -->
+        <div id="xray-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 items-center justify-center p-4 modal-active">
+            <div class="glassmorphism rounded-2xl p-8 max-w-3xl w-full relative">
+                <button onclick="closeModal('xray')" class="absolute top-4 right-4 text-white text-2xl">&times;</button>
+                <h2 class="text-2xl font-bold text-cyan-400 mb-4">X-Ray (Radiography)</h2>
+                <p class="text-gray-300">
+                    <strong>Principle:</strong> Utilizes a small, controlled dose of ionizing radiation (photons) passed through the body. The photons are attenuated (absorbed or scattered) differently based on the density and atomic number of the tissues they encounter.
+                    <br><br><strong>Image Appearance:</strong> Dense materials like bone absorb most photons and appear white (radiopaque). Air-filled structures like lungs absorb very few photons and appear black (radiolucent). Soft tissues appear in shades of gray.
+                    <br><br><strong>Common Applications:</strong> Detecting bone fractures and dislocations, identifying pneumonia or lung masses, mammography for breast cancer screening, locating foreign objects.
+                    <br><br><strong>Limitations & Risks:</strong> Provides a 2D projection, so structures can overlap. Low soft tissue contrast. Involves a small amount of radiation, but the diagnostic benefit typically far outweighs the risk.
+                </p>
+            </div>
+        </div>
+        <!-- Add more modals for ct, mri, ultrasound, pet, fluoro -->
+        <div id="ct-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 items-center justify-center p-4 modal-active">
+             <div class="glassmorphism rounded-2xl p-8 max-w-3xl w-full relative">
+                <button onclick="closeModal('ct')" class="absolute top-4 right-4 text-white text-2xl">&times;</button>
+                <h2 class="text-2xl font-bold text-cyan-400 mb-4">Computed Tomography (CT)</h2>
+                <p class="text-gray-300">
+                    <strong>Principle:</strong> A rotating X-ray tube and a bank of detectors move in a circle around the patient, acquiring hundreds of "slice" projections. A powerful computer then uses complex algorithms (filtered back-projection) to reconstruct these slices into detailed cross-sectional images.
+                    <br><br><strong>Advantages over X-Ray:</strong> Eliminates the overlap of structures, providing an unobstructed view of organs and tissues. Excellent contrast between different types of soft tissue. Can be reconstructed into 3D models for surgical planning.
+                    <br><br><strong>Common Applications:</strong> Diagnosing tumors and abscesses, evaluating internal injuries after trauma, detecting blood clots (pulmonary embolism), assessing complex bone fractures.
+                    <br><br><strong>Limitations & Risks:</strong> Involves a higher radiation dose than a single X-ray. Intravenous contrast agents, often used to enhance vessel and organ visibility, carry a small risk of allergic reaction or kidney injury.
+                </p>
+            </div>
+        </div>
+         <div id="mri-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 items-center justify-center p-4 modal-active">
+             <div class="glassmorphism rounded-2xl p-8 max-w-3xl w-full relative">
+                <button onclick="closeModal('mri')" class="absolute top-4 right-4 text-white text-2xl">&times;</button>
+                <h2 class="text-2xl font-bold text-cyan-400 mb-4">Magnetic Resonance Imaging (MRI)</h2>
+                <p class="text-gray-300">
+                    <strong>Principle:</strong> Does not use ionizing radiation. Instead, it uses a powerful magnetic field to align the protons within the body's water molecules. A radiofrequency pulse is then applied, knocking these protons out of alignment. When the pulse is turned off, the protons "relax" back into alignment, emitting a signal that is detected by the scanner and used to create an image. Different tissues have different relaxation times, which creates the image contrast.
+                    <br><br><strong>Unmatched Soft Tissue Detail:</strong> MRI is the best modality for visualizing the brain, spine, nerves, muscles, ligaments, and tendons.
+                    <br><br><strong>Common Applications:</strong> Detecting strokes, tumors, and multiple sclerosis in the brain; evaluating spinal cord and disc issues; assessing joint injuries (e.g., ACL tears); imaging abdominal organs like the liver and pancreas.
+                    <br><br><strong>Limitations & Risks:</strong> Scans can be lengthy and noisy. The strong magnetic field is a contraindication for patients with pacemakers, certain aneurysm clips, or other metallic implants.
+                </p>
+            </div>
+        </div>
+        <!-- Add other modals similarly... -->
+        <div id="ultrasound-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 items-center justify-center p-4 modal-active">
+            <div class="glassmorphism rounded-2xl p-8 max-w-3xl w-full relative">
+               <button onclick="closeModal('ultrasound')" class="absolute top-4 right-4 text-white text-2xl">&times;</button>
+               <h2 class="text-2xl font-bold text-cyan-400 mb-4">Ultrasound (Sonography)</h2>
+               <p class="text-gray-300">
+                   <strong>Principle:</strong> A transducer sends high-frequency sound waves into the body. These waves travel through tissue and bounce back (echo) when they hit a boundary between different tissue types. The transducer detects these echoes, and a computer uses their timing and strength to generate a real-time image.
+                   <br><br><strong>Advantages:</strong> No ionizing radiation, relatively inexpensive, portable, and provides real-time imaging, which is excellent for observing motion (e.g., a baby in the womb, blood flow).
+                   <br><br><strong>Common Applications:</strong> Obstetrics and gynecology, imaging abdominal organs (gallbladder, kidneys, liver), evaluating blood flow using Doppler ultrasound, guiding biopsies and other procedures.
+                   <br><br><strong>Limitations:</strong> Highly operator-dependent. Sound waves do not travel well through air or bone, making it difficult to image lungs or structures encased in bone.
+               </p>
+           </div>
+       </div>
+       <div id="pet-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 items-center justify-center p-4 modal-active">
+            <div class="glassmorphism rounded-2xl p-8 max-w-3xl w-full relative">
+               <button onclick="closeModal('pet')" class="absolute top-4 right-4 text-white text-2xl">&times;</button>
+               <h2 class="text-2xl font-bold text-cyan-400 mb-4">PET Scan (Nuclear Medicine)</h2>
+               <p class="text-gray-300">
+                   <strong>Principle:</strong> This is functional, not anatomical, imaging. A patient is injected with a small amount of a radioactive tracer (e.g., FDG, a sugar-like molecule). Cancer cells and other highly active cells consume more sugar, so the tracer accumulates there. The tracer emits positrons, which annihilate with electrons, producing two gamma rays that travel in opposite directions. The PET scanner detects these gamma rays to pinpoint the tracer's location.
+                   <br><br><strong>What it Shows:</strong> It creates a map of metabolic activity, showing how tissues are functioning rather than just how they look. PET images are often fused with CT or MRI scans (PET/CT, PET/MR) to combine functional and anatomical information.
+                   <br><br><strong>Common Applications:</strong> Staging cancer, assessing treatment response, detecting cancer recurrence, evaluating dementia, and assessing heart muscle viability.
+               </p>
+           </div>
+       </div>
+       <div id="fluoro-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 items-center justify-center p-4 modal-active">
+            <div class="glassmorphism rounded-2xl p-8 max-w-3xl w-full relative">
+               <button onclick="closeModal('fluoro')" class="absolute top-4 right-4 text-white text-2xl">&times;</button>
+               <h2 class="text-2xl font-bold text-cyan-400 mb-4">Fluoroscopy</h2>
+               <p class="text-gray-300">
+                   <strong>Principle:</strong> Essentially a "live" X-ray movie. A continuous, low-dose X-ray beam is passed through the patient to an image intensifier, which converts the X-rays into a visible light image displayed on a monitor.
+                   <br><br><strong>Dynamic Assessment:</strong> Its primary advantage is the ability to visualize motion and guide procedures in real-time.
+                   <br><br><strong>Common Applications:</strong> Barium studies to evaluate the GI tract, angiography to visualize blood vessels with contrast, guiding the placement of catheters, stents, or other devices (interventional radiology), assessing joint movement.
+                   <br><br><strong>Risks:</strong> Can result in higher radiation doses than static imaging, especially during long procedures. Dose minimization techniques are crucial.
+               </p>
+           </div>
+       </div>
+    </div>
+
+
+    <script>
+        // --- Mobile Menu Toggle ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Header scroll effect ---
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('py-2');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.remove('py-2');
+                header.classList.add('py-4');
+            }
+        });
+
+        // --- Modal Logic ---
+        function openModal(modalId) {
+            document.getElementById(`${modalId}-modal`).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(`${modalId}-modal`).classList.add('hidden');
+        }
+
+        // --- Tab Logic for Anatomy Explorer ---
+        function switchTab(event, tabId) {
+            // Hide all tab content
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+
+            // Deactivate all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(button => button.classList.remove('active'));
+
+            // Show selected tab content and activate button
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+
+        // --- Three.js 4D Brain Visualization ---
+        let scene, camera, renderer, brainModel;
+        
+        function init3D() {
+            const container = document.getElementById('brain-canvas-container');
+            if (!container) return;
+
+            // Scene
+            scene = new THREE.Scene();
+
+            // Camera
+            camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 2.5;
+
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ 
+                canvas: document.getElementById('brain-canvas'),
+                antialias: true,
+                alpha: true 
+            });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xcccccc, 0.5);
+            scene.add(ambientLight);
+            
+            const pointLight = new THREE.PointLight(0xffffff, 0.8);
+            camera.add(pointLight);
+            scene.add(camera);
+
+            // Create a pseudo-brain model with geometry
+            const geometry = new THREE.SphereGeometry(1, 64, 64); // Simple sphere as a placeholder
+            
+            // Create a complex, wireframe-like material
+            const material = new THREE.MeshStandardMaterial({
+                color: 0x00aaff,
+                wireframe: true,
+                emissive: 0x007BFF,
+                emissiveIntensity: 0.5,
+                metalness: 0.5,
+                roughness: 0.5
+            });
+            
+            brainModel = new THREE.Mesh(geometry, material);
+            scene.add(brainModel);
+
+            // Handle Mouse Interaction
+            let isMouseDown = false;
+            let previousMousePosition = { x: 0, y: 0 };
+
+            container.addEventListener('mousedown', (e) => {
+                isMouseDown = true;
+                container.style.cursor = 'grabbing';
+            });
+
+            container.addEventListener('mouseup', () => {
+                isMouseDown = false;
+                container.style.cursor = 'grab';
+            });
+            
+            container.addEventListener('mouseleave', () => {
+                isMouseDown = false;
+                container.style.cursor = 'grab';
+            });
+            
+            container.addEventListener('mousemove', (e) => {
+                if (!isMouseDown) return;
+
+                const deltaMove = {
+                    x: e.offsetX - previousMousePosition.x,
+                    y: e.offsetY - previousMousePosition.y
+                };
+
+                if (brainModel) {
+                    brainModel.rotation.y += deltaMove.x * 0.005;
+                    brainModel.rotation.x += deltaMove.y * 0.005;
+                }
+
+                previousMousePosition = { x: e.offsetX, y: e.offsetY };
+            });
+
+            // Handle Resize
+            window.addEventListener('resize', onWindowResize, false);
+            
+            animate();
+        }
+
+        function onWindowResize() {
+            const container = document.getElementById('brain-canvas-container');
+            if (!container) return;
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (brainModel) {
+                 // Subtle constant rotation
+                 brainModel.rotation.y += 0.001;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        // Initialize the 3D scene on load
+        window.onload = init3D;
+
+        // --- Gemini API Integration for Case Studies ---
+        const generateCaseBtn = document.getElementById('generate-case-btn');
+        const caseStudyTopicSelect = document.getElementById('case-study-topic');
+        const caseStudyResultDiv = document.getElementById('case-study-result');
+
+        generateCaseBtn.addEventListener('click', generateCaseStudy);
+
+        async function generateCaseStudy() {
+            const topic = caseStudyTopicSelect.value;
+            if (!topic) return;
+
+            caseStudyResultDiv.innerHTML = '<div class="flex justify-center items-center h-full"><div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-cyan-500"></div></div>';
+            
+            const systemPrompt = "You are a radiology educator. Your task is to generate a simplified, educational clinical case study for medical students. The case should be clear, concise, and focused on a classic presentation of the requested condition. Format the response with 'Patient History:', 'Imaging Findings:', and 'Conclusion:' sections using markdown bolding for the titles.";
+
+            const userQuery = `Create a clinical case study about a patient with a condition related to the ${topic}.`;
+
+            const apiKey = ""; // Canvas will provide the key
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+            
+            try {
+                const response = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API request failed with status ${response.status}`);
+                }
+                
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    // Simple sanitization to prevent unwanted HTML injection
+                    const sanitizedText = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                    caseStudyResultDiv.innerText = sanitizedText;
+                } else {
+                    caseStudyResultDiv.innerText = 'Failed to generate case study. The model did not return valid content. Please try again.';
+                }
+            } catch (error) {
+                console.error("Error generating case study:", error);
+                caseStudyResultDiv.innerText = 'An error occurred while generating the case study. Please check the console and try again later.';
+            }
+        }
+
+        // --- Fetch with Exponential Backoff ---
+        async function fetchWithExponentialBackoff(url, options, retries = 5, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status !== 429) { // Not a throttling error
+                        return response;
+                    }
+                    // Throttling error, wait and retry
+                } catch (error) {
+                    if (i === retries - 1) throw error; // Rethrow last error
+                }
+                await new Promise(resolve => setTimeout(resolve, delay * Math.pow(2, i)));
+            }
+        }
+
+    </script>
+
+</body>
+</html>
+
+
